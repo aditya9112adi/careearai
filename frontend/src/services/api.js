@@ -20,7 +20,14 @@ api.interceptors.response.use(
   (err) => {
     const serverMsg = err?.response?.data?.error?.message;
     const remediation = err?.response?.data?.error?.remediation;
-    err.friendlyMessage = serverMsg || err.message || 'An unexpected error occurred.';
+    if (serverMsg) {
+      err.friendlyMessage = serverMsg;
+    } else if (!err?.response) {
+      err.friendlyMessage =
+        'Unable to reach the backend server. The server may be waking up or blocking this origin via CORS—please retry in a few seconds.';
+    } else {
+      err.friendlyMessage = err.message || 'An unexpected error occurred.';
+    }
     err.remediation = remediation || null;
     if (err?.response?.status === 401 && !err.config?.url?.includes('/auth/login')) {
       localStorage.removeItem('cp_token');
