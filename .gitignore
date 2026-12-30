@@ -1,0 +1,21 @@
+# Secrets & local env
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.db
+
+# Node
+node_modules/
+dist/
+
+# Uploaded files & runtime indexes
+storage/resumes/*
+!storage/resumes/.gitkeep
+faiss_index/role_index/*
+!faiss_index/role_index/.gitkeep
